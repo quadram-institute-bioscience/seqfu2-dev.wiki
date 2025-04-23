@@ -6,7 +6,7 @@
 
 ## Major improvements
 
-* [New parsing modules: readfx](https://gihub.com/quadram-institute-bioscience/readfx)
+* [New parsing modules: readfx](https://github.com/quadram-institute-bioscience/readfx)
 
 ### Development
 
