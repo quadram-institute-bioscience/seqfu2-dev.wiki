@@ -14,7 +14,7 @@
 
 # Adapter Trimming Implementation for Nim
 
-This document provides detailed instructions for implementing the adapter trimming functionality from fastplong in Nim. It assumes you have a pre-existing FASTQ parsing library and suitable data structures for sequence reads.
+This document provides detailed instructions for implementing the adapter trimming functionality from Seqfu in Nim. It assumes you have a pre-existing FASTQ parsing library and suitable data structures for sequence reads.
 
 ## Data Structures
 
