@@ -1,6 +1,6 @@
-# Adapter Trimming in fastp
+# Adapter Trimming  
 
-This document provides detailed information about the adapter trimming functionality in fastp, one of its core modules. It describes how adapter trimming works, its parameters, algorithms, and internal constants to facilitate reimplementation in other languages.
+This document provides detailed information about the adapter trimming functionality, one of its core modules. It describes how adapter trimming works, its parameters, algorithms, and internal constants to facilitate reimplementation in other languages.
 
 ## Overview
 
@@ -8,7 +8,7 @@ Adapter trimming removes technical sequences (adapters) introduced during librar
 
 ## Implementation
 
-The adapter trimming module in fastp is primarily implemented in `adaptertrimmer.h/cpp`.
+The adapter trimming module is primarily implemented in `adaptertrimmer.h/cpp`.
 
 ### Key Methods
 
