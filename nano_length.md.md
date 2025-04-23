@@ -1,14 +1,14 @@
-# Length Filtering in FastPlong
+# Length Filtering
 
-This document describes the length filtering algorithm in FastPlong, its implementation, and parameters. The goal is to provide sufficient detail to allow reimplementation in other languages.
+This document describes the length filtering algorithm, its implementation, and parameters. The goal is to provide sufficient detail to allow reimplementation in other languages.
 
 ## Overview
 
-Length filtering in FastPlong evaluates sequencing reads based on their length and rejects reads that are too short or too long based on configurable thresholds. This helps ensure that only reads with appropriate lengths for downstream analysis are retained.
+Length filtering evaluates sequencing reads based on their length and rejects reads that are too short or too long based on configurable thresholds. This helps ensure that only reads with appropriate lengths for downstream analysis are retained.
 
 ## Algorithm Description
 
-FastPlong implements length filtering as part of its comprehensive filtering pipeline. The length filtering component is relatively straightforward but integrates with other filtering steps.
+Seqfu implements length filtering as part of its comprehensive filtering pipeline. The length filtering component is relatively straightforward but integrates with other filtering steps.
 
 ### Core Length Filtering Algorithm
 
@@ -100,9 +100,9 @@ For a read with sequence "ACGTACGTACGT" (length 12):
 
 ## Practical Considerations
 
-1. **Filter Order**: The order of filters may impact processing efficiency. FastPlong applies length filtering after quality filtering but before complexity filtering.
+1. **Filter Order**: The order of filters may impact processing efficiency. Seqfu applies length filtering after quality filtering but before complexity filtering.
 
-2. **Statistics and Reporting**: FastPlong tracks statistics on reads failed due to length constraints:
+2. **Statistics and Reporting**: Seqfu tracks statistics on reads failed due to length constraints:
    - `mFilterReadStats[FAIL_LENGTH]`: Counter for reads that are too short
    - `mFilterReadStats[FAIL_TOO_LONG]`: Counter for reads that are too long
 
@@ -112,4 +112,4 @@ For a read with sequence "ACGTACGTACGT" (length 12):
 
 ## Conclusion
 
-Length filtering in FastPlong provides a simple but effective mechanism to ensure that reads meet the required length constraints for downstream analysis. The algorithm is straightforward to implement but integrates with a more comprehensive filtering pipeline for quality control of sequencing data.
+Length filtering in Seqfu provides a simple but effective mechanism to ensure that reads meet the required length constraints for downstream analysis. The algorithm is straightforward to implement but integrates with a more comprehensive filtering pipeline for quality control of sequencing data.
