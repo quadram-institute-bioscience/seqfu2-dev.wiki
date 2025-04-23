@@ -64,7 +64,7 @@ The most common default adapters are stored in `knownadapters.h`. Key adapters i
 
 - Illumina TruSeq Adapter Read 1: `AGATCGGAAGAGCACACGTCTGAACTCCAGTCA`
 - Illumina TruSeq Adapter Read 2: `AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT`
-- Various vendor-specific adapters (~240 entries in total)
+- Various vendor-specific adapters ([see all entries](adapters_list.md)
 
 ## Auto-Detection
 
