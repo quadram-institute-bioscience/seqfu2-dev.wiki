@@ -391,6 +391,243 @@ proc getKnownAdapters*(): Table[string, string] =
     "CTGTCTCTTATACACATCTGACGCTGCCGACGA": "Nextera Transposase 2",
   }.toTable
 ```
+---
+
+# nano_adapt Algorithm and Implementation Details
+
+nano_adapt is a tool designed to remove adapter sequences from Oxford Nanopore reads. It can identify and trim adapters from read ends, as well as split or discard reads containing internal adapters.
+
+## Basic Overview
+
+nano_adapt works by:
+
+1. Detecting which adapter sets are present in a sample of reads
+2. Trimming adapters from read ends
+3. Optionally splitting reads at internal adapter sites
+4. Optionally binning reads based on detected barcodes
+
+The tool accomplishes these tasks through sequence alignment, scoring matches between known adapter sequences and parts of the reads.
+
+## Core Algorithm
+
+### 1. Adapter Detection
+
+nano_adapt first examines a sample of reads to determine which adapter sets are present:
+
+```
+1. Sample a subset of reads (default: 20,000 reads)
+2. For each read and each known adapter set:
+   a. Check the start of the read (first 150 bp by default) against the start adapter sequence
+   b. Check the end of the read (last 150 bp by default) against the end adapter sequence
+   c. Score the alignments using global alignment with free end gaps (SeqAn library)
+3. For each adapter set, track the best score achieved across all sample reads
+4. Consider adapter sets with scores above the threshold (default: 90%) to be present
+```
+
+### 2. End Trimming
+
+Once adapter sets are identified, nano_adapt trims adapters from read ends:
+
+```
+1. For each read:
+   a. Align adapters to the start of the read (first 150 bp by default)
+   b. If an alignment exceeds the end threshold (default: 75%), trim the read start
+   c. Add extra trimming (default: 2 bp) next to the adapter
+   d. Repeat for the end of the read
+```
+
+### 3. Middle Adapter Processing
+
+nano_adapt can identify and handle adapters in the middle of reads:
+
+```
+1. For each read:
+   a. Align all adapters to the entire read
+   b. If an alignment exceeds the middle threshold (default: 90%):
+      i. Record the adapter position
+      ii. Mask the aligned region and continue searching for more adapters
+   c. Based on user preference:
+      i. Split the read at adapter positions (default)
+      ii. OR discard reads with internal adapters (--discard_middle)
+   d. When splitting, apply asymmetric trimming around the adapter:
+      i. "Good side" trimming (default: 10 bp)
+      ii. "Bad side" trimming (default: 100 bp)
+```
+
+### 4. Barcode Binning (Optional)
+
+nano_adapt can sort reads by their barcode:
+
+```
+1. Determine if barcodes are in forward or reverse orientation
+2. For each read:
+   a. Score all barcode alignments at read start and end
+   b. Apply barcode threshold (default: 75%) to identify confident matches
+   c. Require sufficient difference (default: 5%) between best and second-best barcode
+   d. Optionally require barcode matches at both read ends (--require_two_barcodes)
+   e. Sort reads into bins based on their barcode assignment
+```
+
+## Alignment Algorithm
+
+nano_adapt uses the SeqAn bioinformatics library for adapter alignment:
+
+1. Performs global alignment with free end gaps (allowing adapters to align partially)
+2. Uses a scoring scheme with the following default values:
+   - Match: +3
+   - Mismatch: -6
+   - Gap opening: -5
+   - Gap extension: -2
+3. Calculates percentage identity for two metrics:
+   - Aligned region: percentage of matching bases in the aligned region
+   - Full adapter: percentage of matching bases considering the full adapter length
+
+## Key Parameters and Default Values
+
+### Main Parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `--verbosity` | 1 | Level of progress information (0-3) |
+| `--threads` | Min(CPU count, 16) | Number of threads for alignment |
+| `--check_reads` | 10000 | Number of reads to check for adapter presence |
+| `--scoring_scheme` | "3,-6,-5,-2" | Alignment scoring (match,mismatch,gap open,gap extend) |
+
+### Adapter Detection Parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `--adapter_threshold` | 90.0 | Min identity % to consider adapter present (0-100) |
+
+### End Trim Parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `--end_size` | 150 | Size of read ends to check for adapters (bp) |
+| `--min_trim_size` | 4 | Minimum size of adapter alignment (bp) |
+| `--extra_end_trim` | 2 | Additional bases to remove next to adapters (bp) |
+| `--end_threshold` | 75.0 | Min identity % to trim end adapters (0-100) |
+
+### Middle Adapter Parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `--no_split` | false | Skip splitting reads based on middle adapters |
+| `--discard_middle` | false | Discard reads with middle adapters |
+| `--middle_threshold` | 90.0 | Min identity % for middle adapters (0-100) |
+| `--extra_middle_trim_good_side` | 10 | Additional bases to remove on "good" side (bp) |
+| `--extra_middle_trim_bad_side` | 100 | Additional bases to remove on "bad" side (bp) |
+| `--min_split_read_size` | 1000 | Minimum size for split read segments (bp) |
+
+### Barcode Binning Parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `--barcode_threshold` | 75.0 | Min identity % for barcode assignment (0-100) |
+| `--barcode_diff` | 5.0 | Min difference % between best and second-best barcode (0-100) |
+| `--require_two_barcodes` | false | Require barcode match at both start and end |
+| `--untrimmed` | false | Bin reads without trimming |
+| `--discard_unassigned` | false | Discard unassigned reads |
+
+## Adapter Sequences
+
+nano_adapt includes adapter sequences for multiple Nanopore library preparation kits:
+
+### Library Preparation Adapters
+
+#### SQK-NSK007
+- Start (Y_Top): `AATGTACTTCGTTCAGTTACGTATTGCT`
+- End (Y_Bottom): `GCAATACGTAACTGAACGAAGT`
+
+#### Rapid
+- Adapter: `GTTTTCGCATTTATCGTGAAACGCTTTCGCGTTTTTCGTGCGCCGCTTCA`
+
+#### RBK004_upstream
+- Upstream: `AATGTACTTCGTTCAGTTACGGCTTGGGTGTTTAACC`
+
+#### SQK-MAP006
+- Start (Y_Top): `GGTTGTTTCTGTTGGTGCTGATATTGCT`
+- End (Y_Bottom): `GCAATATCAGCACCAACAGAAA`
+
+#### SQK-MAP006 short
+- Start (Y_Top): `CGGCGTCTGCTTGGGTGTTTAACCT`
+- End (Y_Bottom): `GGTTAAACACCCAAGCAGACGCCG`
+
+#### PCR adapters
+1. PCR adapters 1:
+   - Start: `ACTTGCCTGTCGCTCTATCTTC`
+   - End: `GAAGATAGAGCGACAGGCAAGT`
+2. PCR adapters 2:
+   - Start: `TTTCTGTTGGTGCTGATATTGC`
+   - End: `GCAATATCAGCACCAACAGAAA`
+3. PCR adapters 3:
+   - Start: `TACTTGCCTGTCGCTCTATCTTC`
+   - End: `GAAGATAGAGCGACAGGCAAGTA`
+
+#### 1D² adapters
+1. Part 1:
+   - Start: `GAGAGGTTCCAAGTCAGAGAGGTTCCT`
+   - End: `AGGAACCTCTCTGACTTGGAACCTCTC`
+2. Part 2:
+   - Start: `CTTCGTTCAGTTACGTATTGCTGGCGTCTGCTT`
+   - End: `CACCCAAGCAGACGCCAGCAATACGTAACT`
+
+#### cDNA SSP
+- Start: `TTTCTGTTGGTGCTGATATTGCTGCCATTACGGCCGGG`
+- End: `CCCGGCCGTAATGGCAGCAATATCAGCACCAACAGAAA`
+
+### Barcode Sequences
+
+The tool includes a comprehensive set of barcode sequences:
+
+- Native barcodes (1-12): Reverse orientation
+- PCR and rapid barcodes (1-96): Forward orientation
+
+Full barcode adapter sequences are generated by combining the barcode sequence with appropriate upstream and downstream adapter contexts.
+
+## Implementation Details
+
+### C++ Alignment Internals
+
+The adapter alignment is implemented in C++ using the SeqAn library:
+
+1. `adapterAlignment` function performs global alignment with free end gaps
+2. Creates a string containing comma-separated results:
+   - Read start position
+   - Read end position
+   - Adapter start position
+   - Adapter end position
+   - Raw alignment score
+   - Aligned region percent identity
+   - Full adapter percent identity
+
+### Comprehensive Barcode Handling
+
+nano_adapt can handle various types of barcoding kits:
+
+1. Native barcoding: Uses reverse complement barcodes at the start and forward barcodes at the end
+2. PCR and rapid barcodes: Uses forward barcodes at the start and reverse complement at the end
+3. Support for barcode validation against Albacore calls (will mark as unassigned if they disagree)
+
+## Special Case Handling
+
+- RNA reads: Automatically detects and handles reads with more Us than Ts
+- 1D² adapter detection: Special handling to avoid confusion with SQK-MAP006_short adapters
+- Multiple adapter occurrences: Iterative masking to find all adapter instances in a single read
+- Full adapter construction: Dynamically builds complete adapter sequences based on detected components
+
+## Reimplementation Recommendations
+
+When reimplementing nano_adapt in another language, consider:
+
+1. Using an existing bioinformatics library with global alignment capabilities
+2. Prioritizing performance for adapter alignment (this is the most computationally intensive part)
+3. Careful handling of the adapter and barcode thresholds, which significantly impact results
+4. Implementing parallel processing for both adapter detection and read processing
+5. Maintaining the asymmetric trimming for middle adapters (10bp/100bp defaults)
+6. Preserving the original set of adapter sequences for compatibility
+
+---
 
 ## Implementation Notes
 
