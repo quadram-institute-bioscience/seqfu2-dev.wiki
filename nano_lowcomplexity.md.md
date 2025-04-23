@@ -12,11 +12,11 @@
 
 # Low Complexity Filter Implementation for Nim
 
-This document provides a detailed guide for implementing the low complexity filter functionality from fastplong in Nim. This functionality identifies and filters out sequences with low nucleotide complexity.
+This document provides a detailed guide for implementing the low complexity filter functionality from Seqfu in Nim. This functionality identifies and filters out sequences with low nucleotide complexity.
 
 ## Overview
 
-The low complexity filter identifies sequences that have limited nucleotide diversity, such as homopolymers (e.g., AAAAAAAA) or simple repeats (e.g., ATATATAT). In fastplong, complexity is defined as the percentage of bases that are different from their adjacent bases.
+The low complexity filter identifies sequences that have limited nucleotide diversity, such as homopolymers (e.g., AAAAAAAA) or simple repeats (e.g., ATATATAT). In Seqfu, complexity is defined as the percentage of bases that are different from their adjacent bases.
 
 ## Data Structures
 
@@ -214,7 +214,7 @@ proc updateStats(stats: FilterStats, filterResult: int) =
 
 1. The default threshold is 0.3 (30%), which means at least 30% of adjacent bases must be different for a sequence to pass.
 
-2. The low complexity filter is disabled by default in fastplong.
+2. The low complexity filter is disabled by default in Seqfu.
 
 3. Unlike some other sequence complexity measures (like entropy), this algorithm is simple and fast, focusing specifically on changes between adjacent bases.
 
