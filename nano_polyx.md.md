@@ -1,14 +1,14 @@
-# PolyX Trimming in FastPlong
+# PolyX Trimming
 
-This document describes the PolyX trimming algorithm in FastPlong, its implementation, and parameters. The goal is to provide sufficient detail to allow reimplementation in other languages.
+This document describes the PolyX trimming algorithm, its implementation, and parameters. The goal is to provide sufficient detail to allow reimplementation in other languages.
 
 ## Overview
 
-PolyX trimming in FastPlong is designed to identify and remove homopolymer runs (repeats of a single nucleotide like AAAAA, TTTTT, etc.) from the 3' end of sequencing reads. These homopolymer tails are common artifacts in many sequencing technologies and can negatively impact downstream analysis.
+PolyX trimming is designed to identify and remove homopolymer runs (repeats of a single nucleotide like AAAAA, TTTTT, etc.) from the 3' end of sequencing reads. These homopolymer tails are common artifacts in many sequencing technologies and can negatively impact downstream analysis.
 
 ## Algorithm Description
 
-FastPlong implements PolyX trimming through a specialized algorithm that scans from the 3' end (tail) of reads to identify homopolymer stretches. The algorithm uses a sliding approach with allowed mismatches to accommodate sequencing errors within the homopolymer region.
+Implements PolyX trimming through a specialized algorithm that scans from the 3' end (tail) of reads to identify homopolymer stretches. The algorithm uses a sliding approach with allowed mismatches to accommodate sequencing errors within the homopolymer region.
 
 ### Core PolyX Trimming Algorithm
 
@@ -225,4 +225,4 @@ function trimPolyX(read, filterResult, minLength):
 
 ## Conclusion
 
-The PolyX trimming algorithm in FastPlong provides an effective and efficient mechanism to remove homopolymer tails from sequencing reads. The algorithm's mismatch tolerance makes it robust against sequencing errors, while its configurable minimum length parameter allows for application-specific customization.
+The PolyX trimming algorithm provides an effective and efficient mechanism to remove homopolymer tails from sequencing reads. The algorithm's mismatch tolerance makes it robust against sequencing errors, while its configurable minimum length parameter allows for application-specific customization.
