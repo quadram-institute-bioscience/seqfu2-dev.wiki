@@ -3,6 +3,7 @@
 ## New modules
 
 * [nanofilt](nanofilt.md)
+* [pefilt](pefilt.md)
 
 ## Major improvements
 
