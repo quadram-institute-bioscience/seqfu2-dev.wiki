@@ -42,7 +42,7 @@ _Real-world impact:_ Explain how additional functionalities make routine tasks e
 
 ### Retain Familiarity While Innovating
 
-_Continuity for loyal users: _Keep core features intact so that existing users are not alienated.
+_Continuity for loyal users:_ Keep core features intact so that existing users are not alienated.
 
 _User interface and experience:_ Maintain consistency in design while enhancing usability and resolution of previous pain points.
 
@@ -60,6 +60,6 @@ _Success stories:_ Demonstrate how the new version has already improved workflow
 
 ## Summary
 
-The authors of SeqFu2 effectively sold the new version by highlighting its improved performance, expanded functionalities, and user-friendly enhancements while still honoring the legacy of the original tool. 
+The authors of SeqFu2 effectively sold the new version by highlighting its improved performance, expanded functionalities, and user-friendly enhancements while still honouring the legacy of the original tool. 
 In creating your upgrade guide, focus on clarifying the limitations of the initial version, demonstrating quantifiable improvements, and illustrating new features with concrete examples and documentation. 
 This strategy builds both credibility and excitement around your upgraded tool.
