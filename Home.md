@@ -9,6 +9,10 @@
 
 * [New parsing modules: readfx](https://github.com/quadram-institute-bioscience/readfx)
 
+## Libraries to consider
+
+* Pattern matching
+   * Pure nim simple and fast: [nim-regex](https://github.com/nitely/nim-regex) [🗒️](nimregex.md), [x]() [🗒️]()
 ### Development
 
 ### Plans
