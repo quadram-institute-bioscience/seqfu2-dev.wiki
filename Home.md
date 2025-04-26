@@ -12,7 +12,7 @@
 ## Libraries to consider
 
 * Pattern matching
-   * Pure nim simple and fast: [nim-regex](https://github.com/nitely/nim-regex) [🗒️](nimregex.md), [x]() [🗒️]()
+   * Pure nim simple and fast: [nim-regex](https://github.com/nitely/nim-regex) [🗒️](nimregex.md) (and the undercooked [nimpat](https://github.com/zevv/nimpat/blob/master/nimpat.nim) [🗒️](nimpat.md)
 ### Development
 
 ### Plans
