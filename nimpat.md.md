@@ -73,4 +73,43 @@ let balanced = code.match1("%b''")  # captures "'hello() world'"
 
 # Lazy quantifier
 let (first_word) = "abc---def".match1("(.-)%---")
-echo first_word  # "abc"
+echo first_word  # "ABC"
+
+---
+## When to Use This Library
+
+✅ Good For:
+
+Simple text extraction (CSV parsing, log formats)
+
+Lua developers needing familiar patterns
+
+Environments requiring minimal dependencies
+
+Cases avoiding regex complexity/backtracking
+
+❌ Avoid For:
+
+Unicode-heavy text processing
+
+Complex pattern matching needing lookarounds
+
+Regex feature parity requirements
+
+Capture groups >9 or needing names
+
+## Performance Notes
+Linear complexity for most patterns
+
+No backtracking explosions (like PCRE)
+
+Generally faster than full regex engines for supported patterns
+
+## Migration Tips
+Convert \d → %d, \w → %a, \s → %s
+
+Use - instead of *? for lazy matching
+
+Implement alternations via multiple match calls
+
+Use %bxy instead of lookaheads for balanced content
