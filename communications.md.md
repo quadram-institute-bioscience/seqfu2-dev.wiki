@@ -1,21 +1,27 @@
 ### Highlighting Performance and Scalability
-They stressed that SeqFu2 offers enhanced speed and the ability to process much larger sequence datasets efficiently. 
-By providing concrete benchmarks and performance improvements, they immediately addressed the critical needs of researchers working with massive data.
 
-### Emphasizing User-Friendly Enhancements
-Improvements in usability, such as more intuitive commands and enhanced error handling, were central to the message. 
-They underscored how these enhancements reduce the learning curve and improve overall workflow efficiency for both new and experienced users.
+SeqFu2 offers enhanced speed and the ability to process much larger sequence datasets efficiently. 
+By providing concrete **benchmarks** and **performance improvements**, it's immediately addressed the critical needs of researchers working with massive data.
+
+### Emphasising User-Friendly Enhancements
+
+Improvements in **usability**, such as more intuitive commands and **enhanced error handling**. 
+These enhancements reduce the learning curve and improve overall workflow efficiency for both new and experienced users.
 
 ### Extending Functionalities
-The authors presented new features that go beyond the original tool’s capabilities. 
-They detailed added functionalities that cater to evolving experimental needs, making SeqFu2 not just an upgrade but also a more versatile solution that adapts to diverse research scenarios.
+
+**new features* go beyond the original tool’s capabilities. 
+Added functionalities that cater to evolving experimental needs, making SeqFu2 not just an upgrade but also a more versatile solution that adapts to diverse research scenarios.
 
 ### Maintaining a Familiar Interface While Innovating
-They balanced innovation with continuity by retaining core functionalities from the previous version. 
+
+We balanced innovation with continuity by retaining core functionalities from the previous version. 
 This approach reassured existing users while simultaneously enticing new users with advanced features.
 
 ### Providing Comprehensive Documentation and Benchmarking Data
-Detailed documentation and performance comparisons (with both figures and tables) gave the claims credibility. The authors used quantitative data to back up statements about efficiency and robustness.
+
+Detailed documentation and performance comparisons (with both figures and tables) gave the claims credibility. 
+We will use quantitative data to back up statements about efficiency and robustness.
 
 
 ***
