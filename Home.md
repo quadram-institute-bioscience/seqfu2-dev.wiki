@@ -8,7 +8,7 @@
 ## Major improvements
 
 * [New parsing modules: readfx](https://github.com/quadram-institute-bioscience/readfx)
-* [**Optimizations**]](Optimizations.md)
+* [**Optimizations**](Optimizations.md)
 
 ## Libraries to consider
 
